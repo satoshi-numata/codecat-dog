@@ -4,7 +4,7 @@
 
 ChatGPT などの AI に複数ファイルの内容をまとめて渡したいときや、AI から返ってきた編集済みテキストをファイルとして戻したいときに使うことを想定しています。
 
-## Features
+## 特長
 
 - 複数ファイルを、ファイルパス付きのテキスト形式にまとめる
 - まとめたテキストから、元のディレクトリ構成を復元する
@@ -12,16 +12,16 @@ ChatGPT などの AI に複数ファイルの内容をまとめて渡したい�
 - デスクトップへのタイムスタンプ付き出力に対応
 - 復元時に危険なパスを拒否し、指定フォルダー外への書き込みを防止
 
-## Commands
+## コマンド
 
 このプロジェクトには、次の 2 つのコマンドがあります。
 
-| Command | Description |
+| コマンド | 説明 |
 | --- | --- |
 | `codecat` | 複数のファイルを、ファイルパス見出し付きで 1 つのテキストにまとめます。 |
 | `codedog` | `codecat` 形式のテキストから、元のファイル構成を復元します。 |
 
-## Concept
+## 仕組み
 
 たとえば、次のようなファイル群があるとします。
 
@@ -42,12 +42,12 @@ def add(a, b):
     return a + b
 
 --- codecat:file path="README.md" ---
-# Example Project
+# サンプルプロジェクト
 ```
 
 `codedog` はこのテキストを読み取り、マーカーに書かれたパスを使って元のファイル構成へ復元します。
 
-## Why
+## なぜ作ったのか
 
 AI にソースコードを渡すとき、複数ファイルをまとめて共有したい場面があります。
 
@@ -59,7 +59,7 @@ AI にソースコードを渡すとき、複数ファイルをまとめて共�
 
 さらに、`codedog` はこのマーカーを使って、あとからファイルとして復元できます。
 
-## Installation
+## インストール
 
 現時点では、Python スクリプトとして直接実行します。
 
@@ -70,7 +70,7 @@ python codedog.py
 
 パッケージ化や `pip install` 対応は、今後検討予定です。
 
-## Usage
+## 使い方
 
 ### 現在のフォルダー直下のファイルをまとめる
 
@@ -151,7 +151,7 @@ codedog_20260430_153012/
         └── helper.py
 ```
 
-## Supported Files
+## 対象ファイル
 
 `codecat` は、一般的なソースコードやテキストベースのプロジェクトファイルを対象にします。
 
@@ -167,7 +167,7 @@ codedog_20260430_153012/
 .ini .cfg .md .txt
 ```
 
-## Excluded Directories
+## 除外フォルダー
 
 次のフォルダーは、既定で対象外にします。
 
@@ -185,7 +185,7 @@ build
 .vscode
 ```
 
-## File Marker Format
+## ファイルマーカー形式
 
 各ファイルの先頭には、次の形式のマーカーを入れます。
 
@@ -195,7 +195,7 @@ build
 
 終了マーカーはありません。次の `codecat:file` マーカーが現れたところで、新しいファイルの開始とみなします。
 
-## Safety
+## 安全性
 
 `codedog` は、復元先として現在のフォルダー内に `codedog_日時` フォルダーを作成します。復元されるファイルは、必ずその中に書き出されます。
 
@@ -208,7 +208,7 @@ build
 
 これにより、`codecat` 形式のテキストが、意図せず復元フォルダーの外にファイルを書き出すことを防ぎます。
 
-## Example Workflow
+## 利用例
 
 AI にプロジェクトのコードを渡すため、再帰的にまとめてデスクトップに出力します。
 
@@ -224,7 +224,7 @@ python codecat.py -r -d
 python codedog.py codecat_20260430_143522.txt
 ```
 
-## Planned Project Structure
+## 将来のプロジェクト構成
 
 将来的にパッケージ化する場合は、次の構成を想定しています。
 
@@ -245,8 +245,8 @@ codecat-dog/
     └── test_codedog.py
 ```
 
-## License
+## ライセンス
 
-This project is released under the [CC0 1.0 Universal](LICENSE) public domain dedication.
+このプロジェクトは、[CC0 1.0 Universal](LICENSE) のもとで公開します。
 
-You can copy, modify, distribute, and use it for any purpose, including commercial use, without asking permission.
+許可を得ることなく、複製、改変、配布、商用利用を含む任意の目的で利用できます。
